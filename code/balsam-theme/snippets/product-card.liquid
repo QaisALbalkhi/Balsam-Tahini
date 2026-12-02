@@ -36,6 +36,8 @@
         {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
       {%- endif -%}
 
+      {%- render 'product-badges', product: product, context: 'card', part: 'sticker' -%}
+
       <!-- Wishlist -->
       <button
         class="product-card__wishlist"
@@ -62,17 +64,7 @@
 
     <a href="{{ product.url }}" class="product-card__name">{{ product.title }}</a>
 
-    {%- if product.tags contains 'bestseller' or product.tags contains 'best-seller' or product.tags contains 'Best Seller' -%}
-      <span class="pc-badge pc-badge--bestseller">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-        </svg>
-        BEST SELLER
-      </span>
-    {%- elsif product.compare_at_price > product.price -%}
-      {%- assign savings_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round -%}
-      <span class="pc-badge pc-badge--sale">Save {{ savings_pct }}%</span>
-    {%- endif -%}
+    {%- render 'product-badges', product: product, context: 'card', part: 'pills' -%}
 
     {%- if product.metafields.reviews.rating_count -%}
       <div class="product-card__rating" aria-label="{{ product.metafields.reviews.rating_value }} out of 5 stars">
@@ -566,10 +558,17 @@
       }
       setTimeout(reset.bind(null, btn), 2200);
     })
-    .catch(function () {
+    .catch(function (err) {
       btn.classList.remove('pc-add-btn--busy', 'pc-add-btn--atc');
       btn.disabled = false;
-      verb.textContent = 'Try again';
+      verb.textContent = 'Max in cart';
+      /* Usually "not enough stock": show the reason in the cart drawer */
+      if (window.BalsamCart) {
+        window.BalsamCart.refresh().then(function () {
+          window.BalsamCart.notify((err && err.message) || 'That quantity is not available.');
+          window.BalsamCart.open();
+        });
+      }
       setTimeout(reset.bind(null, btn), 2500);
     });
   }

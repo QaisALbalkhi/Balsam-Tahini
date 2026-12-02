@@ -1,0 +1,11 @@
+{%- layout none -%}
+{%- comment -%}
+  /cart?view=limits : stock limit for every variant currently in the cart, so the
+  cart drawer can stop at the limit. null means no limit (stock is not tracked or
+  the product can be oversold). Not a page; layout none, JSON only.
+{%- endcomment -%}
+{"variants":{
+{%- for item in cart.items -%}
+"{{ item.variant_id }}":{% if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' %}{{ item.variant.inventory_quantity | default: 0 }}{% else %}null{% endif %}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+}}

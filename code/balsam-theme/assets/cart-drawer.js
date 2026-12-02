@@ -32,10 +32,108 @@
   var giftInput    = drawer.querySelector('[data-cart-gift-input]');
   var checkoutLink = drawer.querySelector('[data-cart-checkout]');
   var subtotalCompareEl = drawer.querySelector('[data-cart-subtotal-compare]');
+  var noticeEl     = drawer.querySelector('[data-cart-notice]');
 
   var qv       = document.getElementById('cart-quickview');
   var qvBody   = qv && qv.querySelector('[data-cart-quickview-body]');
   var recProductsById = {}; /* full recommendation product objects, keyed by id, for the quick-view popup */
+
+  /* ── Stock limits ──
+     /cart?view=limits (templates/cart.limits.liquid) returns the stock of every
+     variant in the cart. With it the drawer stops at the limit and says so, rather
+     than sending a quantity Shopify will refuse. Anything it does not know is still
+     caught when Shopify answers with an error. */
+  var stockByVariant = {};
+  var limitsFetchedAt = 0;
+  var limitsPromise = null;
+  var lastCart = null;
+  var noticeTimer = null;
+
+  function showNotice(msg) {
+    if (!noticeEl || !msg) return;
+    noticeEl.textContent = msg;
+    noticeEl.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(hideNotice, 9000);
+  }
+  function hideNotice() {
+    if (noticeEl) noticeEl.hidden = true;
+  }
+
+  function hasStock(variantId) {
+    var v = stockByVariant[variantId];
+    return v !== undefined && v !== null;
+  }
+
+  /* Most of one line's variant the cart can hold: stock minus what other lines
+     (other selling plans, notes) of the same variant already use. */
+  function lineMaxFromDom(lineEl) {
+    var id = lineEl.dataset.variantId;
+    if (!hasStock(id)) return null;
+    var others = 0;
+    drawer.querySelectorAll('.cart-line[data-variant-id="' + id + '"]').forEach(function (el) {
+      if (el !== lineEl) others += parseInt(el.dataset.qty, 10) || 0;
+    });
+    return Math.max(0, stockByVariant[id] - others);
+  }
+
+  function applyLimits(cart, fromFetch) {
+    lastCart = cart;
+    if (!itemsEl) return;
+    itemsEl.querySelectorAll('.cart-line[data-variant-id]').forEach(function (lineEl) {
+      var max = lineMaxFromDom(lineEl);
+      var qty = parseInt(lineEl.dataset.qty, 10) || 0;
+      var atMax = max !== null && qty >= max;
+      var inc = lineEl.querySelector('[data-cart-qty-inc]');
+      if (inc) {
+        inc.disabled = atMax;
+        inc.setAttribute('aria-disabled', atMax ? 'true' : 'false');
+        inc.title = atMax ? 'Maximum available: ' + max : '';
+      }
+      var note = lineEl.querySelector('.cart-line__limit');
+      if (atMax) {
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'cart-line__limit';
+          var bottom = lineEl.querySelector('.cart-line__bottom-row');
+          if (bottom) bottom.parentNode.insertBefore(note, bottom.nextSibling);
+        }
+        note.textContent = 'Maximum available: ' + max;
+      } else if (note) {
+        note.remove();
+      }
+    });
+
+    if (fromFetch) return;
+    var missing = cart.items.some(function (i) { return !(i.variant_id in stockByVariant); });
+    if (missing || Date.now() - limitsFetchedAt > 30000) fetchLimits();
+  }
+
+  function fetchLimits() {
+    if (limitsPromise) return limitsPromise;
+    limitsPromise = fetch('/cart?view=limits', { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var m = (d && d.variants) || {};
+        Object.keys(m).forEach(function (k) { stockByVariant[k] = m[k]; });
+        limitsFetchedAt = Date.now();
+        if (lastCart) applyLimits(lastCart, true);
+      })
+      .catch(function () { /* no limits known: Shopify's own errors still get shown */ })
+      .then(function () { limitsPromise = null; });
+    return limitsPromise;
+  }
+
+  /* One readable sentence for a refused quantity. */
+  function limitMessage(item, serverMsg) {
+    if (item && hasStock(item.variant_id)) {
+      var stock = stockByVariant[item.variant_id];
+      return item.quantity >= stock
+        ? 'You already have all ' + stock + ' of ' + item.product_title + ' in your cart. That is the most available.'
+        : 'Only ' + stock + ' of ' + item.product_title + ' available. Your cart has been kept at ' + item.quantity + '.';
+    }
+    return (serverMsg || 'That quantity is not available.').replace(/<[^>]+>/g, '');
+  }
 
   function formatMoney(cents) {
     return (window.Shopify && Shopify.formatMoney)
@@ -80,6 +178,8 @@
     var el = document.createElement('div');
     el.className = 'cart-line';
     el.dataset.cartLineKey = item.key;
+    el.dataset.variantId = item.variant_id;
+    el.dataset.qty = item.quantity;
 
     var img = item.image
       ? '<img src="' + item.image.replace(/(\.[a-z]+)(\?|$)/i, '_140x140$1$2') + '" alt="' + (item.title || '').replace(/"/g, '&quot;') + '" width="60" height="60" loading="lazy" class="cart-line__img">'
@@ -196,6 +296,8 @@
   }
 
   function render(cart) {
+    /* An error body (for example a refused quantity) has no items: keep what is shown. */
+    if (!cart || !Array.isArray(cart.items)) return;
     if (countEl) countEl.textContent = '(' + cart.item_count + ')';
     document.querySelectorAll('[data-cart-count]').forEach(function (el) {
       el.textContent = cart.item_count;
@@ -206,6 +308,9 @@
       itemsEl.innerHTML = '';
       cart.items.forEach(function (item) { itemsEl.appendChild(renderLine(item)); });
     }
+
+    applyLimits(cart);
+    document.dispatchEvent(new CustomEvent('balsam:cart-updated', { detail: cart }));
 
     if (emptyEl) emptyEl.hidden = cart.item_count > 0;
     if (pinnedEl) pinnedEl.hidden = cart.item_count === 0;
@@ -235,8 +340,30 @@
       headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({ id: key, quantity: quantity })
     })
-      .then(function (r) { return r.json(); })
-      .then(function (cart) { render(cart); return cart; });
+      .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+      .then(function (res) {
+        var cart = res.data;
+        if (res.ok && cart && Array.isArray(cart.items)) {
+          render(cart);
+          var line = cart.items.filter(function (i) { return i.key === key; })[0];
+          if (quantity > 0 && line && line.quantity < quantity) showNotice(limitMessage(line));
+          else hideNotice();
+          return cart;
+        }
+        /* Refused (usually "not enough stock"): put the real cart back, then explain. */
+        var serverMsg = cart && (cart.description || cart.message);
+        return fetchCart().then(function (real) {
+          var line = real.items.filter(function (i) { return i.key === key; })[0];
+          showNotice(limitMessage(line, serverMsg));
+          return real;
+        });
+      })
+      .catch(function () {
+        return fetchCart().then(function (real) {
+          showNotice('We could not update your cart. Please try again.');
+          return real;
+        });
+      });
   }
 
   function addItem(variantId, quantity, sellingPlan) {
@@ -247,9 +374,22 @@
       headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify(body)
     })
-      .then(function (r) { return r.json(); })
-      .then(function () { return fetchCart(); })
-      .then(function (cart) { open(); return cart; });
+      .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+      .then(function (res) {
+        if (res.ok) {
+          return fetchCart().then(function (cart) { hideNotice(); open(); return cart; });
+        }
+        /* Refused (usually "not enough stock"): show the cart as it is, with the reason. */
+        var serverMsg = res.data && (res.data.description || res.data.message);
+        return fetchCart().then(function (cart) {
+          var line = cart.items.filter(function (i) { return String(i.variant_id) === String(variantId); })[0];
+          showNotice(limitMessage(line, serverMsg));
+          open();
+          var err = new Error(serverMsg || 'stock');
+          err.stockLimit = true;
+          throw err;
+        });
+      });
   }
 
   function fetchRecommendations(productId) {
@@ -532,6 +672,11 @@
     if (incBtn && lineEl) {
       var key2 = lineEl.dataset.cartLineKey;
       var val2 = parseInt(lineEl.querySelector('.cart-line__qty-val').textContent, 10);
+      var max2 = lineMaxFromDom(lineEl);
+      if (max2 !== null && val2 >= max2) {
+        showNotice('Only ' + stockByVariant[lineEl.dataset.variantId] + ' available. You already have the maximum in your cart.');
+        return;
+      }
       changeLine(key2, val2 + 1);
       return;
     }
@@ -600,7 +745,7 @@
     });
   });
 
-  window.BalsamCart = { open: function () { fetchCart().then(open); }, close: close, refresh: fetchCart, addItem: addItem };
+  window.BalsamCart = { open: function () { fetchCart().then(open); }, close: close, refresh: fetchCart, addItem: addItem, notify: showNotice };
 
   /* Landed here via the /cart page's redirect-to-home script — open
      the drawer once the homepage has settled in. */

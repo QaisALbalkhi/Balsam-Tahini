@@ -29,6 +29,12 @@
 
 <!-- Variant data for JS -->
 <script id="product-variants-json" type="application/json">{{ product.variants | json }}</script>
+{%- comment -%} Stock per variant (null = no limit), so the quantity box can stop at what is in stock. {%- endcomment -%}
+<script id="product-stock-json" type="application/json">{
+{%- for v in product.variants -%}
+"{{ v.id }}":{% if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' %}{{ v.inventory_quantity | default: 0 }}{% else %}null{% endif %}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+}</script>
 <script id="product-options-json" type="application/json">{{ product.options | json }}</script>
 
 <section class="main-product section" id="product-{{ product.id }}">
@@ -187,7 +193,11 @@
               <input type="radio" name="purchase-type" value="onetime" checked class="visually-hidden" id="pt-onetime">
               <div class="purchase-type__inner">
                 <span class="purchase-type__name">One-Time Purchase</span>
-                <span class="purchase-type__price" id="pt-onetime-price">{{ product.selected_or_first_available_variant.price | money }}</span>
+                {%- assign pt_cv = product.selected_or_first_available_variant -%}
+                <span class="purchase-type__price">
+                  <s class="purchase-type__compare" id="pt-onetime-compare"{% unless pt_cv.compare_at_price > pt_cv.price %} hidden{% endunless %}>{%- if pt_cv.compare_at_price > pt_cv.price -%}{{ pt_cv.compare_at_price | money }}{%- endif -%}</s>
+                  <span id="pt-onetime-price">{{ pt_cv.price | money }}</span>
+                </span>
               </div>
             </label>
             <label class="purchase-type__opt" id="pt-subscribe-label">
@@ -217,7 +227,11 @@
             <div class="purchase-type__opt purchase-type__opt--active purchase-type__opt--only">
               <div class="purchase-type__inner">
                 <span class="purchase-type__name">One-Time Purchase</span>
-                <span class="purchase-type__price" id="pt-onetime-price">{{ product.selected_or_first_available_variant.price | money }}</span>
+                {%- assign pt_cv = product.selected_or_first_available_variant -%}
+                <span class="purchase-type__price">
+                  <s class="purchase-type__compare" id="pt-onetime-compare"{% unless pt_cv.compare_at_price > pt_cv.price %} hidden{% endunless %}>{%- if pt_cv.compare_at_price > pt_cv.price -%}{{ pt_cv.compare_at_price | money }}{%- endif -%}</s>
+                  <span id="pt-onetime-price">{{ pt_cv.price | money }}</span>
+                </span>
               </div>
             </div>
             <div class="purchase-type__opt purchase-type__opt--coming">
@@ -242,6 +256,7 @@
             <span class="product-form__qty-label">Quantity</span>
             {%- render 'quantity-stepper' -%}
           </div>
+          <p class="product-form__stock-note" id="stock-note" role="status" aria-live="polite" hidden></p>
 
           <!-- Primary CTA — full width, visually dominant -->
           <button
@@ -568,6 +583,8 @@
     border-radius: var(--radius-pill); text-transform: uppercase;
   }
   .purchase-type__price { display: block; font-size: var(--text-sm); color: var(--muted); margin-top: 2px; }
+  .purchase-type__compare { color: var(--muted); opacity: 0.8; text-decoration: line-through; margin-right: 6px; }
+  .purchase-type__compare[hidden] { display: none; }
   .purchase-type__sub-note { display: block; font-size: var(--text-xs); color: var(--muted); margin-top: 2px; }
   .purchase-type__freq {
     display: block; margin-top: var(--space-2);
@@ -583,6 +600,10 @@
     flex-direction: column;
     gap: var(--space-3);
   }
+  .product-form__stock-note { margin: -6px 0 14px; font-size: var(--text-sm); color: var(--muted); line-height: 1.4; }
+  .product-form__stock-note[hidden] { display: none; }
+  .product-form__stock-note.is-warn { color: #B42318; font-weight: 600; }
+
   .product-form__qty-row {
     display: flex;
     align-items: center;
@@ -1124,6 +1145,107 @@
     }
   });
 
+  /* ── Stock limits ──
+     The quantity box stops at what is in stock minus what is already in the cart,
+     and the note under it says so. Variants that are not stock-tracked have no limit. */
+  var stockMap = {};
+  try { stockMap = JSON.parse(document.getElementById('product-stock-json').textContent); } catch (e) {}
+  var inCartQty = {};
+  var stockNote = document.getElementById('stock-note');
+  var stockSyncing = false;
+
+  function stockVariantId() {
+    var h = document.getElementById('variant-hidden-id');
+    return h ? h.value : null;
+  }
+  function stockInfo() {
+    var stock = stockMap[stockVariantId()];
+    if (stock === undefined || stock === null) return null;
+    var inCart = inCartQty[stockVariantId()] || 0;
+    return { stock: stock, inCart: inCart, room: Math.max(0, stock - inCart) };
+  }
+  function setStockNote(text, warn) {
+    if (!stockNote) return;
+    stockNote.textContent = text || '';
+    stockNote.hidden = !text;
+    stockNote.classList.toggle('is-warn', !!warn);
+  }
+  function cartPart(info) {
+    return info.inCart ? ' (' + info.inCart + ' already in your cart)' : '';
+  }
+
+  /* warnText: set when the visitor just asked for more than is available */
+  function updateStockUI(warnText) {
+    var info = stockInfo();
+    var qtyInput = document.querySelector('.qty-stepper__input');
+    var atc = document.getElementById('product-atc-btn');
+    var sticky = document.getElementById('sticky-atc-btn');
+    if (!info) {
+      if (qtyInput) qtyInput.removeAttribute('max');
+      setStockNote('');
+      return;
+    }
+    if (qtyInput) {
+      qtyInput.max = Math.max(1, info.room);
+      var want = parseInt(qtyInput.value, 10) || 1;
+      if (info.room === 0 && want !== 1) {
+        qtyInput.value = 1;
+      } else if (info.room > 0 && want > info.room) {
+        qtyInput.value = info.room;
+        warnText = warnText || 'Only ' + info.stock + ' available' + cartPart(info) + '. Quantity set to ' + info.room + '.';
+      }
+      stockSyncing = true;
+      qtyInput.dispatchEvent(new Event('input', { bubbles: true }));
+      qtyInput.dispatchEvent(new Event('change', { bubbles: true }));
+      stockSyncing = false;
+    }
+    var current = qtyInput ? (parseInt(qtyInput.value, 10) || 1) : 1;
+    var v = variantData.filter(function (x) { return String(x.id) === String(stockVariantId()); })[0];
+    var sellable = !v || v.available;
+    var blocked = info.room === 0;
+    [atc, sticky].forEach(function (b) {
+      if (!b || b.classList.contains('product-form__atc--added')) return;
+      b.disabled = blocked || !sellable;
+    });
+
+    if (blocked) {
+      setStockNote('All ' + info.stock + ' in stock are already in your cart.', true);
+    } else if (warnText) {
+      setStockNote(warnText, true);
+    } else if (current >= info.room) {
+      setStockNote('Maximum available: ' + info.room + cartPart(info) + '.', true);
+    } else if (info.inCart) {
+      setStockNote(info.stock + ' in stock' + cartPart(info) + '. ' + info.room + ' more available.', false);
+    } else {
+      setStockNote(info.stock <= 20 ? 'Only ' + info.stock + ' in stock.' : info.stock + ' in stock.', info.stock <= 5);
+    }
+  }
+
+  function syncInCart(cart) {
+    inCartQty = {};
+    ((cart && cart.items) || []).forEach(function (i) {
+      inCartQty[i.variant_id] = (inCartQty[i.variant_id] || 0) + i.quantity;
+    });
+    updateStockUI();
+  }
+
+  document.addEventListener('change', function (e) {
+    if (stockSyncing || !e.target || !e.target.classList.contains('qty-stepper__input')) return;
+    var info = stockInfo();
+    var val = parseInt(e.target.value, 10);
+    if (!val || val < 1) { e.target.value = 1; val = 1; }
+    if (info && info.room > 0 && val > info.room) {
+      e.target.value = info.room;
+      updateStockUI('Only ' + info.stock + ' available' + cartPart(info) + '. Quantity set to ' + info.room + '.');
+      updateAtcPrice();
+    } else {
+      updateStockUI();
+    }
+  });
+  document.addEventListener('balsam:cart-updated', function (e) { syncInCart(e.detail); });
+  fetch('/cart.js').then(function (r) { return r.json(); }).then(syncInCart).catch(function () { updateStockUI(); });
+  updateStockUI();
+
   function formatMoney(cents) {
     if (!cents && cents !== 0) return '';
     return '$' + (cents / 100).toFixed(2);
@@ -1148,6 +1270,7 @@
     /* Hidden form ID */
     var hiddenId = document.getElementById('variant-hidden-id');
     if (hiddenId) hiddenId.value = variant.id;
+    setTimeout(updateStockUI, 0);
 
     /* Price display */
     var priceWrap = document.getElementById('product-price-display');
@@ -1169,6 +1292,12 @@
     var oneTimePrice = document.getElementById('pt-onetime-price');
     var subPrice = document.getElementById('pt-sub-price');
     if (oneTimePrice) oneTimePrice.textContent = formatMoney(variant.price);
+    var oneTimeCompare = document.getElementById('pt-onetime-compare');
+    if (oneTimeCompare) {
+      var onSale = variant.compare_at_price && variant.compare_at_price > variant.price;
+      oneTimeCompare.textContent = onSale ? formatMoney(variant.compare_at_price) : '';
+      oneTimeCompare.hidden = !onSale;
+    }
     if (subPrice) subPrice.textContent = formatMoney(Math.round(variant.price * 0.9));
 
     /* Main image */
@@ -1324,27 +1453,44 @@
       if (atcBtn)    { atcBtn.disabled = true;    atcBtn.innerHTML = 'Adding…'; }
       if (stickyBtn) { stickyBtn.disabled = true; stickyBtn.innerHTML = 'Adding…'; }
 
+      var askedQty = parseInt((document.querySelector('.qty-stepper__input') || {}).value, 10) || 1;
+
       fetch('/cart/add.js', {
         method: 'POST',
         headers: { 'X-Requested-With': 'XMLHttpRequest' },
         body: new FormData(productForm)
       })
-        .then(function (r) { return r.json(); })
-        .then(function (item) {
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (res) {
+          if (!res.ok) {
+            /* Refused, usually because there is not enough stock: say so instead of "Added" */
+            resetBtnState(atcBtn, origMainHTML);
+            resetBtnState(stickyBtn, origStickyHTML);
+            fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
+              syncInCart(cart);
+              var info = stockInfo();
+              updateStockUI(info
+                ? 'Could not add ' + askedQty + '. Only ' + info.stock + ' in stock' + cartPart(info) + '.'
+                : ((res.data && res.data.description) || 'That quantity is not available.').replace(/<[^>]+>/g, ''));
+            });
+            return;
+          }
+          var item = res.data;
           setAddedState(atcBtn);
           setAddedState(stickyBtn);
           if (window.BalsamCart) {
-            window.BalsamCart.refresh().then(function () { window.BalsamCart.open(); });
+            window.BalsamCart.refresh().then(function (cart) { syncInCart(cart); window.BalsamCart.open(); });
           } else {
             showToast(item.title || productTitle);
             fetch('/cart.js')
               .then(function (r) { return r.json(); })
-              .then(function (cart) { updateHeaderCartCount(cart.item_count); })
+              .then(function (cart) { updateHeaderCartCount(cart.item_count); syncInCart(cart); })
               .catch(function () {});
           }
           setTimeout(function () {
             resetBtnState(atcBtn, origMainHTML);
             resetBtnState(stickyBtn, origStickyHTML);
+            updateStockUI();
           }, 2500);
         })
         .catch(function () {
