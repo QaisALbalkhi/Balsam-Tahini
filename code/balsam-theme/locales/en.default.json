@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "meta": {
@@ -62,5 +71,57 @@
   },
   "footer": {
     "copyright": "© {{year}} {{shop}}. All rights reserved."
+  },
+  "shopify": {
+    "checkout": {
+      "alternative_payment_method_banner": {
+        "express_checkout": "Fast Express Checkout",
+        "or": "OR continue with credit card"
+      },
+      "payment": {
+        "card_security_notice": "Secure encrypted checkout. Your payment details are protected."
+      }
+    }
+  },
+  "product_faq": {
+    "contents_question": "What's in {{ title }}?",
+    "allergen_question": "Are there any allergens I should know about?",
+    "certified_question": "Is {{ title }} vegan, halal, or otherwise certified?",
+    "certified_answer": "Yes — this product is {{ claims }}.",
+    "storage_question": "How should I store {{ title }}?",
+    "storage_oil": "Store in a cool, dark place away from direct sunlight to preserve flavor and prevent the oil from turning rancid. Refrigeration can extend shelf life further, though it may cause natural clouding — that clears again at room temperature.",
+    "storage_honey": "Store at room temperature in a sealed jar. Honey doesn't spoil — if it crystallizes over time, sit the jar in warm water for a few minutes to return it to liquid form.",
+    "storage_halawa": "Store in a cool, dry place. It doesn't need refrigeration, but chilling can firm up the texture if your kitchen runs warm.",
+    "storage_spread": "Store in a cool, dry pantry away from direct heat and moisture. Natural oil separation on top is normal for a spread with no added stabilizers — just stir before using.",
+    "usage_question": "How do I use it?",
+    "usage_oil": "A little goes a long way. Use it as a finishing drizzle over roasted vegetables, salads, dips, or grain bowls rather than as a primary cooking oil, so the flavor doesn't get lost to heat.",
+    "usage_honey": "Drizzle over yogurt, toast, or cheese boards, stir into tea, or use as a natural sweetener in baking and dressings.",
+    "usage_halawa": "Enjoy it straight from the block as a sweet snack, crumbled over ice cream or yogurt, or baked into cookies, blondies, and pastries.",
+    "usage_spread": "Spread it on toast, stir it into oatmeal or smoothies, or use it as a base for dressings, sauces, and baking. See the Recipes tab above for specific ideas.",
+    "sizes_question": "What sizes does this come in?",
+    "sizes_answer": "Available in: {{ sizes }}."
+  },
+  "product_nutrition": {
+    "label_alt": "Nutrition Facts label for {{ title }}",
+    "facts_title": "Nutrition Facts",
+    "coming_soon": "Coming soon.",
+    "claims_heading": "Certifications & Claims"
+  },
+  "product_recipes": {
+    "view_all": "View all recipes"
+  },
+  "badges": {
+    "vegan": "Vegan",
+    "halal": "Halal",
+    "kosher": "Kosher",
+    "non_gmo": "Non-GMO",
+    "gluten_free": "Gluten Free",
+    "keto_diet": "Keto Diet",
+    "no_sugar_added": "No Sugar Added",
+    "palm_oil_free": "Palm Oil Free",
+    "all_natural": "All Natural",
+    "product_of_canada": "Product of Canada",
+    "made_in_canada": "Made in Canada",
+    "product_of_brazil": "Product of Brazil"
   }
 }

@@ -1,0 +1,125 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "shopify": {
+    "checkout": {
+      "local_pickup": {
+        "stock_details": {
+          "in_stock": "En stock"
+        }
+      }
+    }
+  },
+  "general": {
+    "meta": {
+      "page": "Page {{page}}"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Passer au contenu",
+    "close": "Fermer",
+    "open_menu": "Ouvrir le menu",
+    "close_menu": "Fermer le menu"
+  },
+  "announcement": {
+    "dismiss": "Ignorer l'annonce"
+  },
+  "header": {
+    "cart": "Panier",
+    "cart_count": "{{count}} articles",
+    "account": "Compte",
+    "search": "Rechercher",
+    "menu": "Menu"
+  },
+  "cart": {
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "continue_shopping": "Continuer mes achats",
+    "remove": "Supprimer",
+    "quantity": "Quantité",
+    "subtotal": "Sous-total",
+    "checkout": "Consultez",
+    "taxes_note": "Taxes et frais de livraison calculés au moment du paiement"
+  },
+  "products": {
+    "add_to_cart": "Ajouter au panier",
+    "sold_out": "Épuisé",
+    "unavailable": "Indisponible",
+    "wishlist_add": "Ajouter à la liste d'envies",
+    "wishlist_remove": "Retirer de la liste de souhaits",
+    "in_stock": "En stock",
+    "ships_in": "Expédié sous {{time}}",
+    "most_loved": "Les plus appréciés",
+    "save": "Économisez {{percent}} %",
+    "bulk_discount": "En gros -{{percent}}%",
+    "quantity": "Quantité",
+    "or_pay_with": "Ou 4 paiements de {{price}} avec",
+    "interest_free": "sans intérêt",
+    "verified_by": "Vérifié par Shop",
+    "reviews": "{{count}} avis",
+    "view_product": "Voir le produit"
+  },
+  "collections": {
+    "sort_by": "Trier par",
+    "filter_by": "Filtrer",
+    "products_count": "{{count}} produits",
+    "no_results": "Aucun produit trouvé."
+  },
+  "blog": {
+    "title": "Recettes",
+    "read_more": "Lire la recette",
+    "back": "Retour aux recettes",
+    "min_read": "{{min}} min de lecture"
+  },
+  "footer": {
+    "copyright": "© {{year}} {{shop}}. Tous droits réservés."
+  },
+  "product_faq": {
+    "contents_question": "Que contient {{ title }} ?",
+    "allergen_question": "Y a-t-il des allergènes à connaître ?",
+    "certified_question": "{{ title }} : ce produit est-il végétalien, halal ou autrement certifié ?",
+    "certified_answer": "Oui. Ce produit est : {{ claims }}.",
+    "storage_question": "Comment conserver {{ title }} ?",
+    "storage_oil": "Conservez dans un endroit frais et sombre, à l'abri de la lumière directe du soleil, pour préserver la saveur et empêcher l'huile de rancir. La réfrigération peut prolonger la conservation, mais elle peut troubler naturellement l'huile, qui redevient claire à température ambiante.",
+    "storage_honey": "Conservez à température ambiante dans un pot bien fermé. Le miel ne se gâte pas : s'il cristallise avec le temps, placez le pot quelques minutes dans de l'eau tiède pour qu'il redevienne liquide.",
+    "storage_halawa": "Conservez dans un endroit frais et sec. La réfrigération n'est pas nécessaire, mais elle peut raffermir la texture si votre cuisine est chaude.",
+    "storage_spread": "Conservez dans un garde-manger frais et sec, à l'abri de la chaleur et de l'humidité. La séparation naturelle de l'huile à la surface est normale pour une tartinade sans stabilisants ajoutés : mélangez simplement avant utilisation.",
+    "usage_question": "Comment l'utiliser ?",
+    "usage_oil": "Un peu suffit. Utilisez-la en filet de finition sur des légumes rôtis, des salades, des trempettes ou des bols de céréales plutôt que comme huile de cuisson principale, pour que la saveur ne se perde pas à la chaleur.",
+    "usage_honey": "Versez-en un filet sur du yogourt, des rôties ou un plateau de fromages, ajoutez-en à votre thé ou utilisez-le comme édulcorant naturel en pâtisserie et dans les vinaigrettes.",
+    "usage_halawa": "Dégustez-la telle quelle en collation sucrée, émiettez-la sur de la crème glacée ou du yogourt, ou intégrez-la à des biscuits, des blondies et des pâtisseries.",
+    "usage_spread": "Tartinez-en sur des rôties, ajoutez-en au gruau ou aux smoothies, ou utilisez-la comme base de vinaigrettes, de sauces et de pâtisseries. Consultez l'onglet Recettes ci-dessus pour des idées précises.",
+    "sizes_question": "Quels formats sont offerts ?",
+    "sizes_answer": "Offert en : {{ sizes }}."
+  },
+  "product_nutrition": {
+    "label_alt": "Tableau de la valeur nutritive : {{ title }}",
+    "facts_title": "Valeur nutritive",
+    "coming_soon": "Bientôt disponible.",
+    "claims_heading": "Certifications et allégations"
+  },
+  "product_recipes": {
+    "view_all": "Voir toutes les recettes"
+  },
+  "badges": {
+    "vegan": "Végétalien",
+    "halal": "Halal",
+    "kosher": "Casher",
+    "non_gmo": "Sans OGM",
+    "gluten_free": "Sans gluten",
+    "keto_diet": "Régime céto",
+    "no_sugar_added": "Sans sucre ajouté",
+    "palm_oil_free": "Sans huile de palme",
+    "all_natural": "Entièrement naturel",
+    "product_of_canada": "Produit du Canada",
+    "made_in_canada": "Fabriqué au Canada",
+    "product_of_brazil": "Produit du Brésil"
+  }
+}

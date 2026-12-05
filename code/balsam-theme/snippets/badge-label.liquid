@@ -1,0 +1,42 @@
+{% doc %}
+  Outputs the translated label for a certification/claim badge. The input is the English
+  value from product.metafields.nutrition.badges or product-claims; unknown values are
+  printed unchanged.
+  @param {string} badge - The English badge value
+  @example
+  {% render 'badge-label', badge: 'Vegan' %}
+{% enddoc %}
+
+{%- assign badge_text = badge | strip -%}
+{%- assign badge_key = badge_text | downcase -%}
+
+{%- case badge_key -%}
+  {%- when 'vegan' -%}
+    {{- 'badges.vegan' | t -}}
+  {%- when 'halal' -%}
+    {{- 'badges.halal' | t -}}
+  {%- when 'kosher' -%}
+    {{- 'badges.kosher' | t -}}
+  {%- when 'non-gmo' -%}
+    {{- 'badges.non_gmo' | t -}}
+  {%- when 'gluten free' -%}
+    {{- 'badges.gluten_free' | t -}}
+  {%- when 'keto diet' -%}
+    {{- 'badges.keto_diet' | t -}}
+  {%- when 'no sugar added' -%}
+    {{- 'badges.no_sugar_added' | t -}}
+  {%- when 'palm oil free' -%}
+    {{- 'badges.palm_oil_free' | t -}}
+  {%- when 'all natural' -%}
+    {{- 'badges.all_natural' | t -}}
+  {%- when 'product of canada' -%}
+    {{- 'badges.product_of_canada' | t -}}
+  {%- when 'made in canada' -%}
+    {{- 'badges.made_in_canada' | t -}}
+  {%- when 'product of brazil' -%}
+    {{- 'badges.product_of_brazil' | t -}}
+  {%- else -%}
+    {%- comment -%} Covers certifier suffixes such as "Kosher (COR)". {%- endcomment -%}
+    {%- assign kosher_label = 'badges.kosher' | t -%}
+    {{- badge_text | replace: 'Kosher', kosher_label -}}
+{%- endcase -%}

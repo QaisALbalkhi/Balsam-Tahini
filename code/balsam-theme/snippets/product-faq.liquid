@@ -10,46 +10,55 @@
 {% enddoc %}
 
 {%- capture claims_csv -%}{%- render 'product-claims', product: product -%}{%- endcapture -%}
-{%- assign claims_trimmed = claims_csv | strip | replace: ',', ', ' -%}
+{%- assign claims_trimmed = claims_csv | strip -%}
 
+{%- comment -%}
+  product.type is translated by Shopify on /fr/ pages, so both languages are matched.
+{%- endcomment -%}
 {%- assign p_type = product.type | downcase -%}
-{%- if p_type contains 'oil' -%}
-  {%- assign storage_answer = 'Store in a cool, dark place away from direct sunlight to preserve flavor and prevent the oil from turning rancid. Refrigeration can extend shelf life further, though it may cause natural clouding — that clears again at room temperature.' -%}
-  {%- assign usage_answer = "A little goes a long way. Use it as a finishing drizzle over roasted vegetables, salads, dips, or grain bowls rather than as a primary cooking oil, so the flavor doesn't get lost to heat." -%}
-{%- elsif p_type contains 'honey' -%}
-  {%- assign storage_answer = "Store at room temperature in a sealed jar. Honey doesn't spoil — if it crystallizes over time, sit the jar in warm water for a few minutes to return it to liquid form." -%}
-  {%- assign usage_answer = 'Drizzle over yogurt, toast, or cheese boards, stir into tea, or use as a natural sweetener in baking and dressings.' -%}
+{%- if p_type contains 'oil' or p_type contains 'huile' -%}
+  {%- assign category = 'oil' -%}
+{%- elsif p_type contains 'honey' or p_type contains 'miel' -%}
+  {%- assign category = 'honey' -%}
 {%- elsif p_type contains 'halawa' -%}
-  {%- assign storage_answer = "Store in a cool, dry place. It doesn't need refrigeration, but chilling can firm up the texture if your kitchen runs warm." -%}
-  {%- assign usage_answer = 'Enjoy it straight from the block as a sweet snack, crumbled over ice cream or yogurt, or baked into cookies, blondies, and pastries.' -%}
+  {%- assign category = 'halawa' -%}
 {%- else -%}
-  {%- assign storage_answer = 'Store in a cool, dry pantry away from direct heat and moisture. Natural oil separation on top is normal for a spread with no added stabilizers — just stir before using.' -%}
-  {%- assign usage_answer = 'Spread it on toast, stir it into oatmeal or smoothies, or use it as a base for dressings, sauces, and baking. See the Recipes tab above for specific ideas.' -%}
+  {%- assign category = 'spread' -%}
 {%- endif -%}
+{%- assign storage_key = 'product_faq.storage_' | append: category -%}
+{%- assign usage_key = 'product_faq.usage_' | append: category -%}
 
 {%- assign variant_count = product.variants.size -%}
 
 <div class="product-faq">
-  {%- capture faq_1_q -%}What's in {{ product.title }}?{%- endcapture -%}
+  {%- capture faq_1_q -%}{{ 'product_faq.contents_question' | t: title: product.title }}{%- endcapture -%}
   {%- capture faq_1_a -%}{{ product.description | strip_html | truncate: 320 }}{%- endcapture -%}
 
-  {%- capture faq_2_q -%}Are there any allergens I should know about?{%- endcapture -%}
+  {%- capture faq_2_q -%}{{ 'product_faq.allergen_question' | t }}{%- endcapture -%}
   {%- capture faq_2_a -%}This product is made in a facility that also handles tree nuts, peanuts, sesame, and dairy. Always check the ingredient label on your package for the most current allergen information.{%- endcapture -%}
 
-  {%- capture faq_4_q -%}How should I store {{ product.title }}?{%- endcapture -%}
-  {%- assign faq_4_a = storage_answer -%}
+  {%- capture faq_4_q -%}{{ 'product_faq.storage_question' | t: title: product.title }}{%- endcapture -%}
+  {%- capture faq_4_a -%}{{ storage_key | t }}{%- endcapture -%}
 
-  {%- capture faq_5_q -%}How do I use it?{%- endcapture -%}
-  {%- assign faq_5_a = usage_answer -%}
+  {%- capture faq_5_q -%}{{ 'product_faq.usage_question' | t }}{%- endcapture -%}
+  {%- capture faq_5_a -%}{{ usage_key | t }}{%- endcapture -%}
 
-  {%- capture faq_6_q -%}What sizes does this come in?{%- endcapture -%}
-  {%- capture faq_6_a -%}Available in: {{ product.variants | map: 'title' | join: ', ' }}.{%- endcapture -%}
+  {%- assign size_list = product.variants | map: 'title' | join: ', ' -%}
+  {%- capture faq_6_q -%}{{ 'product_faq.sizes_question' | t }}{%- endcapture -%}
+  {%- capture faq_6_a -%}{{ 'product_faq.sizes_answer' | t: sizes: size_list }}{%- endcapture -%}
 
   {%- render 'faq-row', question: faq_1_q, answer: faq_1_a, index: 1 -%}
   {%- render 'faq-row', question: faq_2_q, answer: faq_2_a, index: 2 -%}
   {%- if claims_trimmed != blank -%}
-    {%- capture faq_3_q -%}Is {{ product.title }} vegan, halal, or otherwise certified?{%- endcapture -%}
-    {%- capture faq_3_a -%}Yes — this product is {{ claims_trimmed }}.{%- endcapture -%}
+    {%- assign claim_list = claims_csv | strip | split: ',' -%}
+    {%- capture claim_labels -%}
+      {%- for claim in claim_list -%}
+        {%- render 'badge-label', badge: claim -%}
+        {%- unless forloop.last -%}, {% endunless -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- capture faq_3_q -%}{{ 'product_faq.certified_question' | t: title: product.title }}{%- endcapture -%}
+    {%- capture faq_3_a -%}{{ 'product_faq.certified_answer' | t: claims: claim_labels }}{%- endcapture -%}
     {%- render 'faq-row', question: faq_3_q, answer: faq_3_a, index: 3 -%}
   {%- endif -%}
   {%- render 'faq-row', question: faq_4_q, answer: faq_4_a, index: 4 -%}
