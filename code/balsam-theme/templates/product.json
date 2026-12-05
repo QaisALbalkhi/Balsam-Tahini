@@ -551,21 +551,28 @@
             "show_average_rating": true,
             "rating_display": "default"
           }
-        },
-        "judge_me_reviews_review_widget_cLTFqH": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "disabled": true,
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": true,
-            "empty_state": "other_products_reviews"
-          }
         }
       },
       "block_order": [
         "judge_me_reviews_medals_LDxgqP",
-        "judge_me_reviews_cards_carousel_y44y3A",
+        "judge_me_reviews_cards_carousel_y44y3A"
+      ],
+      "settings": {}
+    },
+    "product_reviews": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_cLTFqH": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
         "judge_me_reviews_review_widget_cLTFqH"
       ],
       "settings": {}
@@ -610,6 +617,7 @@
     "main-product",
     "ingredient-cards",
     "recipes-column-carousel",
+    "product_reviews",
     "google_reviews_KgRRnK",
     "pairs-carousel",
     "recently_viewed_VHWekg",
