@@ -122,5 +122,13 @@
     "product_of_canada": "Produit du Canada",
     "made_in_canada": "Fabriqué au Canada",
     "product_of_brazil": "Produit du Brésil"
+  },
+  "product_reviews": {
+    "rating_label": "{{ rating }} étoiles sur {{ max }}",
+    "verified_buyer": "Acheteur vérifié",
+    "count": {
+      "one": "{{ count }} avis",
+      "other": "{{ count }} avis"
+    }
   }
 }

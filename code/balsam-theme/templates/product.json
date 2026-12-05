@@ -109,6 +109,16 @@
             "tab_type": "faq",
             "content": ""
           }
+        },
+        "buy_quote_PBtr01": {
+          "type": "buy_quote",
+          "settings": {
+            "product": "pistachio-butter-1",
+            "text": "Butter pistachio oil free is excellent",
+            "reviewer_name": "Claude R.",
+            "rating": 5,
+            "verified": true
+          }
         }
       },
       "block_order": [
@@ -124,7 +134,8 @@
         "accordion_4fPW6H",
         "accordion_T8hLPH",
         "accordion_LA9tpp",
-        "accordion_RgVqeb"
+        "accordion_RgVqeb",
+        "buy_quote_PBtr01"
       ],
       "settings": {
         "why_heading": "Why Balsam?",

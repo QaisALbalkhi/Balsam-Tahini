@@ -1,0 +1,27 @@
+{% doc %}
+  Star rating and review count for one product, read from Shopify's review
+  metafields. Renders nothing when the product has no reviews of its own, so a
+  store-wide rating is never shown as if it belonged to the product.
+
+  @param {product} product - The product to rate.
+
+  @example
+  {% render 'product-rating', product: product %}
+{% enddoc %}
+
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- assign rating_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
+
+{%- if rating_count > 0 and rating != blank -%}
+  {%- assign score = rating.rating | times: 1.0 | round: 1 | append: '' -%}
+  {%- assign fill = rating.rating | times: 100.0 | divided_by: rating.scale_max -%}
+  {%- if request.locale.iso_code == 'fr' -%}
+    {%- assign score = score | replace: '.', ',' -%}
+  {%- endif -%}
+
+  <div class="pd-rating">
+    <span class="pd-stars" aria-hidden="true">★★★★★<span class="pd-stars__fill" style="width: {{ fill }}%">★★★★★</span></span>
+    <span class="visually-hidden">{{ 'product_reviews.rating_label' | t: rating: score, max: 5 }}</span>
+    <span class="pd-rating__text"><span aria-hidden="true">{{ score }} · </span>{{ 'product_reviews.count' | t: count: rating_count }}</span>
+  </div>
+{%- endif -%}

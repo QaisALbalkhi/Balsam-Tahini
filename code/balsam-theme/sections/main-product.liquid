@@ -173,6 +173,7 @@
             {%- render 'status-badge', type: 'in_stock', ships_in: settings.ships_in_text -%}
           {%- endif -%}
           <h1 class="product-name">{{ product.title }}</h1>
+          {%- render 'product-rating', product: product -%}
         </div>
 
         <hr class="divider">
@@ -257,6 +258,22 @@
             {%- render 'quantity-stepper' -%}
           </div>
           <p class="product-form__stock-note" id="stock-note" role="status" aria-live="polite" hidden></p>
+
+          <!-- One buyer quote for this product -->
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'buy_quote' and block.settings.product.id == product.id and block.settings.text != blank -%}
+              <figure class="pd-quote" {{ block.shopify_attributes }}>
+                <blockquote class="pd-quote__text">“{{ block.settings.text | escape }}”</blockquote>
+                <figcaption class="pd-quote__by">
+                  {%- assign quote_fill = block.settings.rating | times: 20 -%}
+                  <span class="pd-stars" aria-hidden="true">★★★★★<span class="pd-stars__fill" style="width: {{ quote_fill }}%">★★★★★</span></span>
+                  <span class="visually-hidden">{{ 'product_reviews.rating_label' | t: rating: block.settings.rating, max: 5 }}</span>
+                  <span>{{ block.settings.reviewer_name | escape }}{% if block.settings.verified %} · {{ 'product_reviews.verified_buyer' | t }}{% endif %}</span>
+                </figcaption>
+              </figure>
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
 
           <!-- Primary CTA — full width, visually dominant -->
           <button
@@ -480,6 +497,17 @@
       ]
     },
     {
+      "type": "buy_quote",
+      "name": "Buyer quote above Add to Cart",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Show on this product", "info": "The quote appears only on this product's page." },
+        { "type": "textarea", "id": "text", "label": "Review text", "info": "Copy a real review of this product word for word." },
+        { "type": "text", "id": "reviewer_name", "label": "Reviewer name" },
+        { "type": "range", "id": "rating", "label": "Star rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "checkbox", "id": "verified", "label": "Reviewer is a verified buyer", "default": false }
+      ]
+    },
+    {
       "type": "trust_badge",
       "name": "Trust badge",
       "settings": [
@@ -563,6 +591,16 @@
     flex-direction: column;
     gap: var(--space-2);
   }
+  /* ── Product rating + buyer quote ── */
+  .pd-stars { position: relative; display: inline-block; line-height: 1; letter-spacing: 2px; white-space: nowrap; color: var(--border); }
+  .pd-stars__fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: var(--warn); }
+  .pd-rating { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+  .pd-rating .pd-stars { font-size: 1.1rem; }
+  .pd-rating__text { font-size: var(--text-sm); font-weight: 600; color: var(--fg-2); }
+  .pd-quote { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface-warm); border-radius: var(--radius-md); }
+  .pd-quote__text { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 600; color: var(--fg); }
+  .pd-quote__by { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; font-size: var(--text-xs); color: var(--fg-2); }
+
   .review-strip { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
   .review-strip__count { font-size: var(--text-sm); font-weight: 600; color: var(--fg-2); }
   .review-strip__verified { padding: var(--space-1) var(--space-2); background: var(--border-soft); border-radius: var(--radius-pill); }
