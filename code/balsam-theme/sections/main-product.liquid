@@ -332,14 +332,30 @@
                   aria-labelledby="pd-tab-btn-{{ block.id }}"
                   {% unless forloop.first %}hidden{% endunless %}
                 >
-                  {%- assign tab_title = block.settings.title | downcase | strip -%}
-                  {%- if tab_title == 'details' and product.description != blank -%}
+                  {%- comment -%}
+                    The tab type comes from a select setting, which translations never touch.
+                    "auto" (blocks with no type chosen) guesses from the English or French title.
+                  {%- endcomment -%}
+                  {%- assign tab_type = block.settings.tab_type | default: 'auto' -%}
+                  {%- if tab_type == 'auto' -%}
+                    {%- assign tab_title = block.settings.title | downcase | strip -%}
+                    {%- if tab_title == 'details' or tab_title == 'détails' -%}
+                      {%- assign tab_type = 'details' -%}
+                    {%- elsif tab_title == 'nutrition' -%}
+                      {%- assign tab_type = 'nutrition' -%}
+                    {%- elsif tab_title contains 'recip' or tab_title contains 'recett' -%}
+                      {%- assign tab_type = 'recipes' -%}
+                    {%- elsif tab_title == 'faq' -%}
+                      {%- assign tab_type = 'faq' -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                  {%- if tab_type == 'details' and product.description != blank -%}
                     {{ product.description }}
-                  {%- elsif tab_title == 'nutrition' -%}
+                  {%- elsif tab_type == 'nutrition' -%}
                     {%- render 'nutrition-facts', product: product -%}
-                  {%- elsif tab_title contains 'recip' -%}
+                  {%- elsif tab_type == 'recipes' -%}
                     {%- render 'product-recipes', product: product -%}
-                  {%- elsif tab_title == 'faq' -%}
+                  {%- elsif tab_type == 'faq' -%}
                     {%- render 'product-faq', product: product -%}
                   {%- else -%}
                     {{ block.settings.content }}
@@ -441,6 +457,16 @@
       "name": "Accordion tab",
       "settings": [
         { "type": "text", "id": "title", "label": "Tab title", "default": "Product Description" },
+        { "type": "select", "id": "tab_type", "label": "Tab shows", "default": "auto",
+          "options": [
+            { "value": "auto", "label": "Automatic (from tab title)" },
+            { "value": "details", "label": "Product description" },
+            { "value": "nutrition", "label": "Nutrition facts" },
+            { "value": "recipes", "label": "Recipes" },
+            { "value": "faq", "label": "FAQ" },
+            { "value": "custom", "label": "Tab content below" }
+          ]
+        },
         { "type": "richtext", "id": "content", "label": "Tab content" }
       ]
     },

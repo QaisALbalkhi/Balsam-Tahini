@@ -50,22 +50,6 @@
             "body_text": "for a rich, authentic flavour in every spoonful."
           }
         },
-        "inline_review_XVdULm": {
-          "type": "inline_review",
-          "settings": {
-            "text": "Absolutely love this tahini! Rich, smooth, and completely addictive.",
-            "reviewer_name": "Sarah M.",
-            "rating": 5
-          }
-        },
-        "inline_review_ctk3RG": {
-          "type": "inline_review",
-          "settings": {
-            "text": "Absolutely love this tahini! Rich, smooth, and completely addictive.",
-            "reviewer_name": "Sarah M.",
-            "rating": 5
-          }
-        },
         "trust_badge_EEDjJf": {
           "type": "trust_badge",
           "settings": {
@@ -98,6 +82,7 @@
           "type": "accordion",
           "settings": {
             "title": "Details",
+            "tab_type": "details",
             "content": "<p>This product is make onThis product is make onThis product is make onThis product is make onThis product is make onThis product is make onThis product is make onThis product is make onThis product is make onThis product is make onThis product is make on</p>"
           }
         },
@@ -105,6 +90,7 @@
           "type": "accordion",
           "settings": {
             "title": "Nutrition",
+            "tab_type": "nutrition",
             "content": "<p>This product is make onThis product is make onThis product is make onThis product is make onThis product is make onThis product is make on</p>"
           }
         },
@@ -112,6 +98,7 @@
           "type": "accordion",
           "settings": {
             "title": "Recipes",
+            "tab_type": "recipes",
             "content": ""
           }
         },
@@ -119,6 +106,7 @@
           "type": "accordion",
           "settings": {
             "title": "FAQ",
+            "tab_type": "faq",
             "content": ""
           }
         }
@@ -129,8 +117,6 @@
         "desc_bullet_kBVkxn",
         "desc_bullet_wcmMed",
         "desc_bullet_H6DdzJ",
-        "inline_review_XVdULm",
-        "inline_review_ctk3RG",
         "trust_badge_EEDjJf",
         "trust_badge_dC9NbU",
         "trust_badge_ihV3Lt",
@@ -163,6 +149,13 @@
             "description": ""
           }
         },
+        "ingredient_CKVk4w": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Sesame Seeds",
+            "description": ""
+          }
+        },
         "ingredient_EtTRaj": {
           "type": "ingredient",
           "settings": {
@@ -181,6 +174,7 @@
       "block_order": [
         "ingredient_NEJgf4",
         "ingredient_ApE948",
+        "ingredient_CKVk4w",
         "ingredient_EtTRaj",
         "ingredient_efrFLt"
       ],
@@ -191,13 +185,6 @@
         "show_more_label": "Show more ingredients",
         "show_less_label": "Show less",
         "bg": "canvas"
-      }
-    },
-    "scroll_story_FJDyQg": {
-      "type": "scroll-story",
-      "name": "Scroll Story",
-      "settings": {
-        "bg": "white"
       }
     },
     "recipes-column-carousel": {
@@ -219,95 +206,215 @@
           "type": "review",
           "settings": {
             "photo": "shopify://shop_images/04B6A65F-F01D-4A80-8B99-7292D5B95BC7.png",
-            "reviewer_name": "Happy Customer",
-            "initials": "HC",
+            "reviewer_name": "Tuga A",
+            "initials": "TA",
             "rating": 5,
-            "text": "Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.",
-            "date": "May 2025"
+            "text": "I can’t recommend this store enough. They have a wide variety of nuts, nut butters, chocolates, tahini, natural oils and much more. I tried the pure pistachio butter and the hazelnut one. Hands down, the best butters I have ever had!! Very hospitable and kind owners.",
+            "date": "Oct 2024"
           }
         },
         "review_7iBcY8": {
           "type": "review",
           "settings": {
             "photo": "shopify://shop_images/Baslam_Store_Front.webp",
-            "reviewer_name": "Happy Customer",
-            "initials": "HC",
+            "reviewer_name": "Imran Ahmed",
+            "initials": "IA",
             "rating": 5,
-            "text": "Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.",
-            "date": "May 2025"
+            "text": "This is a hidden gem. Tried their Almond and Peanut butter, both were of top quality and taste. Highly recommend this place.",
+            "date": "Nov 2023"
           }
         },
         "review_JLKTKz": {
           "type": "review",
           "settings": {
-            "reviewer_name": "Happy Customer",
-            "initials": "HC",
+            "reviewer_name": "Julia Garcia",
+            "initials": "JG",
             "rating": 5,
-            "text": "Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.",
-            "date": "May 2025"
+            "text": "Bought some products online. Amazing customer service. The pistachio butter is incredible. Great prices for top notch quality.",
+            "date": "Dec 2024"
           }
         },
         "review_p4Ttna": {
           "type": "review",
           "settings": {
-            "reviewer_name": "Happy Customer",
-            "initials": "HC",
+            "reviewer_name": "Shaznin Munshi",
+            "initials": "SM",
             "rating": 5,
-            "text": "Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.",
-            "date": "May 2025"
+            "text": "Amazing selection of delicious nougats and very high quality of Tahini and oils. Even the rose water is one of the best I have ever tried.",
+            "date": "Oct 2024"
           }
         },
         "review_gPtG4H": {
           "type": "review",
           "settings": {
             "photo": "shopify://shop_images/mint-chocolate-tahini-sugar-free-variant-43552674054198.png",
-            "reviewer_name": "Happy Customer",
-            "initials": "HC",
+            "reviewer_name": "Sadaf Saleem",
+            "initials": "SS",
             "rating": 5,
-            "text": "Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality. Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality. Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.",
-            "date": "May 2025"
+            "text": "Amazing fresh products! The best peanut butter I ever had! Amazing people working there! Love it! Looking forward to trying all their products!",
+            "date": "Oct 2024"
           }
         },
         "review_xnJLqd": {
           "type": "review",
           "settings": {
-            "reviewer_name": "Happy Customer",
-            "initials": "HC",
+            "reviewer_name": "Feirouz Chowdhury",
+            "initials": "FC",
             "rating": 5,
-            "text": "Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.",
-            "date": "May 2025"
+            "text": "I've tried their tahini and pistachio spread so far, and it's a hit with my family. Will be back for more!",
+            "date": "Oct 2024"
           }
         },
         "review_EJJNGM": {
           "type": "review",
           "settings": {
-            "reviewer_name": "Happy Customer",
-            "initials": "HC",
+            "reviewer_name": "Iqra Aziz",
+            "initials": "IA",
             "rating": 5,
-            "text": "Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.",
-            "date": "May 2025"
+            "text": "My husband and I just love their pistachio and cardomam spread. Place is owned by very nice and friendly family and the products are fresh and delicious 😋",
+            "date": "Jan 2025"
           }
         },
         "review_94pJxT": {
           "type": "review",
           "settings": {
             "photo": "shopify://shop_images/Prcoess-section-3.png",
-            "reviewer_name": "Happy Customer",
-            "initials": "HC",
+            "reviewer_name": "Bobby Sodhi",
+            "initials": "BS",
             "rating": 5,
-            "text": "Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.",
-            "date": "May 2025"
+            "text": "Had a wonderful experience at this store. I purchased a pistachio and date butter. They are fresh and delicious. I highly recommend anybody to come and try this place out. You will not be disappointed. Very high quality and super friendly staff! 😀",
+            "date": "Nov 2024"
           }
         },
         "review_LQWhD9": {
           "type": "review",
           "settings": {
             "photo": "shopify://shop_images/Prcoess-section-4.png",
-            "reviewer_name": "Happy Customer",
-            "initials": "HC",
+            "reviewer_name": "Gabriela Abbas",
+            "initials": "GA",
             "rating": 5,
-            "text": "Absolutely love this tahini! The flavour is incredible — rich, nutty, and so fresh. You can really taste the quality.",
-            "date": "May 2025"
+            "text": "The store to go for fresh coffee, best tahini sauce or all kinds of sweets(vegan, gluten free).",
+            "date": "Apr 2024"
+          }
+        },
+        "review_r092sp8": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Ahk A",
+            "initials": "AA",
+            "rating": 5,
+            "text": "A hidden gem for anyone who loves authentic Middle Eastern products! The store offers a wide selection of high-quality tahini, spreads, and other specialty items. The staff are incredibly friendly. Definitely worth a visit!",
+            "date": "Sep 2024"
+          }
+        },
+        "review_r10upjj": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Mustafa Hussainy",
+            "initials": "MH",
+            "rating": 5,
+            "text": "Amazing products with amazing hospitality! I just cane a few days ago and had to return. My family fell in love with the black seed oil. A lot of fresh oils right at the store. Very humble and kind Definitely recommended 👌",
+            "date": "Oct 2024"
+          }
+        },
+        "review_r11ts0s": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Bouchra El",
+            "initials": "BE",
+            "rating": 5,
+            "text": "This our favorite go to store to buy freshly roasted nuts and freshly made nut butters. We've been going there for the bast 2 years, the lady who is there is super sweet and helpful she always makes us feel welcomed.",
+            "date": "Jan 2025"
+          }
+        },
+        "review_r1297cs": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Sal S",
+            "initials": "SS",
+            "rating": 5,
+            "text": "A hidden gem of Mississauga! From beautiful looking chocolates and high quality nut butters, oils, and other organic items…this store brings a variety of delicacy items that are perfect for gift giving and healthy use!!!",
+            "date": "Oct 2024"
+          }
+        },
+        "review_r13rrtz": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Bhuvana Srinivas",
+            "initials": "BS",
+            "rating": 5,
+            "text": "I was truly impressed with the quality of products and more importantly the service level. Hala was warm, welcoming and provided a lot of valuable insights helping us make informed decisions. If you are looking for unique nut butters, Tahini or spreads or treats, check out Balsam Tahini",
+            "date": "Nov 2024"
+          }
+        },
+        "review_r14iskb": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Janice Gill",
+            "initials": "JG",
+            "rating": 5,
+            "text": "This place is amazing and so special! The nut butters and spreads are delicious and the owner, Mohammed is so knowledgeable and hospitable. Highly recommend!",
+            "date": "Mar 2025"
+          }
+        },
+        "review_r15y1kq": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Osama Peshimam",
+            "initials": "OP",
+            "rating": 5,
+            "text": "Full of amazing variety. Owner Mohammed is so warm and welcoming. You get everything natural and wholesome of the Middle East.",
+            "date": "Apr 2024"
+          }
+        },
+        "review_r165cux": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Abeer Hassan",
+            "initials": "AH",
+            "rating": 5,
+            "text": "This is such a treasure! Fresh nut butters, sweets etc. great customer service!",
+            "date": "Jun 2024"
+          }
+        },
+        "review_r17aqvv": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Marina Daniel",
+            "initials": "MD",
+            "rating": 5,
+            "text": "My family’s favourite sweet treat! The tahina is amazing! The Dubai chocolate copy was delicious. The owner was so nice!",
+            "date": "Oct 2024"
+          }
+        },
+        "review_r180dgm": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Eric Chow",
+            "initials": "EC",
+            "rating": 5,
+            "text": "First time coming to Balsam and the owner was super helpful with all of my questions. 10/10 service. If you need high quality fresh products come here!",
+            "date": "Aug 2024"
+          }
+        },
+        "review_r19s2wt": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Maryam Alhamdan",
+            "initials": "MA",
+            "rating": 5,
+            "text": "They have great testers, and Dubai chocolate!! Hidden gem !",
+            "date": "Apr 2025"
+          }
+        },
+        "review_r20lb25": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Serena Ismail",
+            "initials": "SI",
+            "rating": 5,
+            "text": "This place is amazing owner is very sweet and gave us chocolate to sample all products are amazing quality and customer service is top tier I felt like I was back home ! Would give this place 10 stars if I could.",
+            "date": "Oct 2024"
           }
         }
       },
@@ -320,7 +427,19 @@
         "review_xnJLqd",
         "review_EJJNGM",
         "review_94pJxT",
-        "review_LQWhD9"
+        "review_LQWhD9",
+        "review_r092sp8",
+        "review_r10upjj",
+        "review_r11ts0s",
+        "review_r1297cs",
+        "review_r13rrtz",
+        "review_r14iskb",
+        "review_r15y1kq",
+        "review_r165cux",
+        "review_r17aqvv",
+        "review_r180dgm",
+        "review_r19s2wt",
+        "review_r20lb25"
       ],
       "name": "Google Reviews",
       "settings": {
@@ -352,6 +471,7 @@
         "pairs_product_9XXcLf",
         "pairs_product_V7eCNt"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "GOES GREAT WITH",
         "heading_italic": "Try it with",
@@ -364,11 +484,11 @@
     "recently_viewed_VHWekg": {
       "type": "recently-viewed",
       "custom_css": [
-        ".rv-slot .product-card{display:flex;flex-direction:column;height:100%}",
-        ".rv-slot .product-card__body{display:flex;flex-direction:column;flex:1}",
-        ".rv-slot .pc-add{margin-top:auto;text-align:center}",
-        ".rv-slot .pc-add-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border:2px solid #1B4332;border-radius:999px;background:#1B4332;color:#fff;font-size:.82rem;font-weight:800;cursor:pointer}",
-        ".rv-slot .pc-add-btn:hover{background:#166534;border-color:#166534}"
+        ".rv-slot .product-card {display: flex; flex-direction: column; height: 100%;}",
+        ".rv-slot .product-card__body {display: flex; flex-direction: column; flex: 1;}",
+        ".rv-slot .pc-add {margin-top: auto; text-align: center;}",
+        ".rv-slot .pc-add-btn {display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border: 2px solid #1b4332; border-radius: 999px; background: #1b4332; color: #fff; font-size: 0.82rem; font-weight: 800; cursor: pointer;}",
+        ".rv-slot .pc-add-btn:hover {background: #166534; border-color: #166534;}"
       ],
       "name": "Recently Viewed",
       "settings": {
@@ -378,15 +498,111 @@
         "products_count": 8,
         "bg": "canvas"
       }
+    },
+    "1792264000857ff98c": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_medals_LDxgqP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/medals/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "judge_me_reviews_cards_carousel_y44y3A": {
+          "type": "shopify://apps/judge-me-reviews/blocks/cards_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "show_sample_reviews": true,
+            "reviews_selection": "all",
+            "products": [],
+            "filter_pinned": false,
+            "filter_featured": false,
+            "filter_custom_tags": "",
+            "star_rating": "all",
+            "show_review_media": true,
+            "display_order": "media_first",
+            "no_image_fallback": "review_text_only",
+            "max_reviews": 20,
+            "review_length": "medium",
+            "text_size": "medium",
+            "image_ratio": "1",
+            "reviews_shown": 4,
+            "show_reviewer_name": true,
+            "show_product_name": true,
+            "hide_arrows_mobile": true,
+            "arrows_position": "sides",
+            "max_width": 1100,
+            "corner_styling": "soft",
+            "header_text_color": "#000000",
+            "text_color": "#000000",
+            "card_color": "#f9f9f9",
+            "stars_color": "",
+            "arrows_color": "#000000",
+            "transition_speed": 5,
+            "header_text": "Customers are saying",
+            "show_average_rating": true,
+            "rating_display": "default"
+          }
+        },
+        "judge_me_reviews_review_widget_cLTFqH": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": true,
+            "empty_state": "other_products_reviews"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_medals_LDxgqP",
+        "judge_me_reviews_cards_carousel_y44y3A",
+        "judge_me_reviews_review_widget_cLTFqH"
+      ],
+      "settings": {}
+    },
+    "17939199817a21a821": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_store_summary_cgB8YN": {
+          "type": "shopify://apps/judge-me-reviews/blocks/store_summary/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "data_source": "sample",
+            "theme": "expanded",
+            "button_theme_color": "#FFFFFF",
+            "button_theme_text_color": "#000000",
+            "show_keywords": true,
+            "keywords_visibility": "shown",
+            "show_button": true,
+            "button_visibility": "shown",
+            "alignment": "left",
+            "title_size": "default",
+            "text_size": "default",
+            "corner_styling": "soft",
+            "widget_color": "#F9F9F9",
+            "text_color": "#000000",
+            "lighter_text_color": "#787878",
+            "button_color": "#108474",
+            "button_text_color": "#FFFFFF",
+            "show_sentiment_colors": false,
+            "max_width": 1100,
+            "heading_text": "Customers rate this store",
+            "button_text": "See AI reviews summary"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_store_summary_cgB8YN"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "main-product",
     "ingredient-cards",
-    "scroll_story_FJDyQg",
     "recipes-column-carousel",
     "google_reviews_KgRRnK",
     "pairs-carousel",
-    "recently_viewed_VHWekg"
+    "recently_viewed_VHWekg",
+    "1792264000857ff98c",
+    "17939199817a21a821"
   ]
 }
