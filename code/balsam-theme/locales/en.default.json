@@ -86,6 +86,7 @@
   "product_faq": {
     "contents_question": "What's in {{ title }}?",
     "allergen_question": "Are there any allergens I should know about?",
+    "allergen_answer": "Allergens differ from product to product. Before eating, check the ingredient list and any \"Contains\" or \"May contain\" statement on your package. If you have a food allergy and aren't sure, contact us before ordering. This product is made in a facility that also handles tree nuts, peanuts, sesame, and dairy.",
     "certified_question": "Is {{ title }} vegan, halal, or otherwise certified?",
     "certified_answer": "Yes — this product is {{ claims }}.",
     "storage_question": "How should I store {{ title }}?",

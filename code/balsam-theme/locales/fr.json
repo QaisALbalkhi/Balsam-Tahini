@@ -84,6 +84,7 @@
   "product_faq": {
     "contents_question": "Que contient {{ title }} ?",
     "allergen_question": "Y a-t-il des allergènes à connaître ?",
+    "allergen_answer": "Les allergènes varient d'un produit à l'autre. Avant de consommer, vérifiez la liste des ingrédients et toute mention « Contient » ou « Peut contenir » sur l'emballage. Si vous avez une allergie alimentaire et un doute, contactez-nous avant de commander. Ce produit est fabriqué dans une installation qui manipule aussi des noix, des arachides, du sésame et des produits laitiers.",
     "certified_question": "{{ title }} : ce produit est-il végétalien, halal ou autrement certifié ?",
     "certified_answer": "Oui. Ce produit est : {{ claims }}.",
     "storage_question": "Comment conserver {{ title }} ?",

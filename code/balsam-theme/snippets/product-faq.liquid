@@ -35,7 +35,7 @@
   {%- capture faq_1_a -%}{{ product.description | strip_html | truncate: 320 }}{%- endcapture -%}
 
   {%- capture faq_2_q -%}{{ 'product_faq.allergen_question' | t }}{%- endcapture -%}
-  {%- capture faq_2_a -%}This product is made in a facility that also handles tree nuts, peanuts, sesame, and dairy. Always check the ingredient label on your package for the most current allergen information.{%- endcapture -%}
+  {%- capture faq_2_a -%}{{ 'product_faq.allergen_answer' | t }}{%- endcapture -%}
 
   {%- capture faq_4_q -%}{{ 'product_faq.storage_question' | t: title: product.title }}{%- endcapture -%}
   {%- capture faq_4_a -%}{{ storage_key | t }}{%- endcapture -%}
